@@ -1,30 +1,31 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:play_dice_4/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('dice start at 1 and 1 with a total of 2', (tester) async {
     await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('total is 2'), findsOneWidget);
+    expect(find.text('1'), findsNWidgets(2));
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('roll gives a total between 2 and 12, reset goes back to 1 and 1',
+      (tester) async {
+    await tester.pumpWidget(const MyApp());
+
+    await tester.tap(find.widgetWithText(ElevatedButton, 'roll'));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    final totalText = tester.widget<Text>(find.textContaining('total is')).data!;
+    final total = int.parse(totalText.replaceFirst('total is ', ''));
+    expect(total, inInclusiveRange(2, 12));
+
+    await tester.tap(find.widgetWithText(ElevatedButton, 'reset'));
+    await tester.pump();
+
+    expect(find.text('total is 2'), findsOneWidget);
+    expect(find.text('1'), findsNWidgets(2));
   });
 }

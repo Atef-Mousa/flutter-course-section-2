@@ -40,9 +40,9 @@ At the bottom of `lib/main.dart` there is a **commented-out `StatelessWidget` ve
 
 ```dart
 void roll() {
-  value_1 = Random().nextInt(6) + 1;
-  value_2 = Random().nextInt(6) + 1;
-  total = value_1 + value_2;
+  value1 = Random().nextInt(6) + 1;
+  value2 = Random().nextInt(6) + 1;
+  total = value1 + value2;
   print("we are in roll");   // runs, but the screen does not change!
 }
 ```
@@ -53,26 +53,40 @@ A `StatelessWidget` is never told to rebuild, so Flutter keeps showing the old v
 ### ✅ Attempt 2: `StatefulWidget` + `setState()`
 
 ```dart
-class playDice extends StatefulWidget {
+class PlayDice extends StatefulWidget {
+  const PlayDice({super.key});
+
   @override
-  State<playDice> createState() => playDiceState();
+  State<PlayDice> createState() => _PlayDiceState();
 }
 
-class playDiceState extends State<playDice> {
-  int value_1 = 1;
-  int value_2 = 1;
+class _PlayDiceState extends State<PlayDice> {
+  int value1 = 1;
+  int value2 = 1;
   int total = 2;
 
   void roll() {
     setState(() {
-      value_1 = Random().nextInt(6) + 1;
-      value_2 = Random().nextInt(6) + 1;
-      total = value_1 + value_2;
+      value1 = Random().nextInt(6) + 1;
+      value2 = Random().nextInt(6) + 1;
+      total = value1 + value2;
     });
   }
   ...
 }
 ```
+
+### ✍️ Dart naming and style conventions used in the code
+
+| Convention | Example in this project |
+|------------|-------------------------|
+| Classes use `UpperCamelCase` | `MyApp`, `PlayDice` |
+| Variables and methods use `lowerCamelCase` (no underscores) | `value1`, `value2`, `roll()` |
+| A `_` at the start makes a class **private** to the file | `_PlayDiceState` (only `PlayDice` uses it) |
+| Widget constructors accept a key with `super.key` | `const PlayDice({super.key});` |
+| Use `const` for widgets that never change, so Flutter can reuse them instead of rebuilding them | `const Text("roll")`, `const SizedBox(height: 50)` |
+
+`Text("total is $total")` is **not** `const`, because its text depends on a variable that changes.
 
 `setState()` tells Flutter that the data has changed and the screen needs to be updated. Flutter then calls `build()` again, and the new values appear.
 
@@ -83,9 +97,9 @@ class playDiceState extends State<playDice> {
 ## 🌳 Widget Tree
 
 ```
-myApp (StatelessWidget)
+MyApp (StatelessWidget)
 └── MaterialApp  (title, dark green theme)
-    └── playDice (StatefulWidget)
+    └── PlayDice (StatefulWidget)
         └── Scaffold
             ├── AppBar
             └── Center
@@ -93,8 +107,8 @@ myApp (StatelessWidget)
                     ├── Text  "total is $total"
                     ├── SizedBox (spacing)
                     ├── Row
-                    │   ├── Text  "$value_1"
-                    │   └── Text  "$value_2"
+                    │   ├── Text  "$value1"
+                    │   └── Text  "$value2"
                     ├── SizedBox (spacing)
                     └── Row
                         ├── Expanded → ElevatedButton "roll"
@@ -161,7 +175,7 @@ Try these on your own after the section:
 3. **Dice images**: replace the numbers with dice images (add them as assets in `pubspec.yaml` and use `Image.asset`).
 4. **Roll counter**: add a variable that counts how many times the user pressed **roll**.
 5. **Doubles message**: show a message such as *"Doubles! 🎉"* when both dice have the same value.
-6. **Clean up names**: Dart convention uses `UpperCamelCase` for classes (`MyApp`, `PlayDice`) and `lowerCamelCase` for variables (`value1`, `value2`). Rename them and check that the app still works.
+6. **Spot the `const`**: try adding `const` in front of `Text("total is $total")`. Read the error and explain why this widget can't be `const`.
 7. **Experiment**: remove `setState()` from `roll()` and see what happens. Can you explain why?
 
 ---

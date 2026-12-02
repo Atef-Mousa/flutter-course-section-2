@@ -1,154 +1,185 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+
 void main() {
-  runApp(myApp());
+  runApp(const MyApp());
 }
 
-class myApp extends StatelessWidget {
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: "playDice",
+      title: "Play Dice",
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.green, brightness: Brightness.dark)
-        // colorScheme: ColorScheme(
-          // brightness: Brightness.dark,
-          // primary: Colors.red,
-          // onPrimary: Colors.white,
-          // secondary: secondary,
-          // onSecondary: onSecondary,
-          // error: error,
-          // onError: onError,
-          // surface: surface,
-          // onSurface: onSurface,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.green,
+          brightness: Brightness.dark,
         ),
-      home: playDice(),
+        // You can also build the ColorScheme by hand:
+        // colorScheme: ColorScheme(
+        //   brightness: Brightness.dark,
+        //   primary: Colors.red,
+        //   onPrimary: Colors.white,
+        //   secondary: secondary,
+        //   onSecondary: onSecondary,
+        //   error: error,
+        //   onError: onError,
+        //   surface: surface,
+        //   onSurface: onSurface,
+        // ),
+      ),
+      home: const PlayDice(),
     );
   }
 }
 
-class playDice extends StatefulWidget{
+class PlayDice extends StatefulWidget {
+  const PlayDice({super.key});
+
   @override
-  State<playDice> createState() => playDiceState();
+  State<PlayDice> createState() => _PlayDiceState();
 }
 
-class playDiceState extends State<playDice>{
-  int value_1 = 1 ;
-  int value_2 = 1 ;
-  int total =2 ;
+class _PlayDiceState extends State<PlayDice> {
+  int value1 = 1;
+  int value2 = 1;
+  int total = 2;
 
-  void reset(){
-
-    setState(
-        (){
-          value_1 = 1 ;
-          value_2 =1 ;
-          total =2 ;
-        }
-    );
-
-
+  void reset() {
+    setState(() {
+      value1 = 1;
+      value2 = 1;
+      total = 2;
+    });
   }
 
-  void roll(){
-
+  void roll() {
     setState(() {
-      value_1 = Random().nextInt(6)+1 ;
-      value_2 = Random().nextInt(6)+1 ;
-      total = value_1 + value_2 ;
+      value1 = Random().nextInt(6) + 1;
+      value2 = Random().nextInt(6) + 1;
+      total = value1 + value2;
     });
-
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('hello world'), backgroundColor:Theme.of(context).colorScheme.primary),
+      appBar: AppBar(
+        title: const Text("hello world"),
+        backgroundColor: Theme.of(context).colorScheme.primary,
+      ),
       body: Center(
-        child:
-        Column(
+        child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-
             Text("total is $total"),
-            SizedBox(height: 50,),
+            const SizedBox(height: 50),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                Text("$value_1"),
-                SizedBox(width: 10,),
-                Text("$value_2")
+                Text("$value1"),
+                const SizedBox(width: 10),
+                Text("$value2"),
               ],
             ),
-            SizedBox(height: 20,),
+            const SizedBox(height: 20),
             Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Expanded(child: ElevatedButton(onPressed: roll, child: Text("roll"))) ,
-                  SizedBox(width:20),
-                  Expanded(child: ElevatedButton(onPressed: reset , child: Text("reset")))
-                ]),
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: roll,
+                    child: const Text("roll"),
+                  ),
+                ),
+                const SizedBox(width: 20),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: reset,
+                    child: const Text("reset"),
+                  ),
+                ),
+              ],
+            ),
           ],
-        )
-
-      )
+        ),
+      ),
     );
   }
-
 }
 
-// class playDice extends StatelessWidget {
+// ❌ Attempt 1: the same screen as a StatelessWidget.
+// The variables change and the print messages appear in the console,
+// but the screen never updates, because nothing tells Flutter to rebuild.
+// (The constructor can't be const here: a const widget can't have fields that change.)
 //
-//   int value_1 = 1 ;
-//   int value_2 = 1 ;
-//   int total =2 ;
+// class PlayDice extends StatelessWidget {
+//   PlayDice({super.key});
 //
-//   void reset(){
-//     value_1 = 1 ;
-//     value_2 =1 ;
-//     total =2 ;
+//   int value1 = 1;
+//   int value2 = 1;
+//   int total = 2;
+//
+//   void reset() {
+//     value1 = 1;
+//     value2 = 1;
+//     total = 2;
 //     print("we are in reset");
 //   }
 //
-//   void roll(){
-//     value_1 = Random().nextInt(6)+1 ;
-//     value_2 = Random().nextInt(6)+1 ;
-//     total = value_1 + value_2 ;
+//   void roll() {
+//     value1 = Random().nextInt(6) + 1;
+//     value2 = Random().nextInt(6) + 1;
+//     total = value1 + value2;
 //     print("we are in roll");
 //   }
 //
 //   @override
 //   Widget build(BuildContext context) {
 //     return Scaffold(
-//       appBar: AppBar(title: Text('hello world'), backgroundColor:Theme.of(context).colorScheme.primary),
+//       appBar: AppBar(
+//         title: const Text("hello world"),
+//         backgroundColor: Theme.of(context).colorScheme.primary,
+//       ),
 //       body: Center(
-//         child:
-//         Column(
+//         child: Column(
 //           mainAxisAlignment: MainAxisAlignment.center,
 //           children: [
 //             Text("total is $total"),
-//             SizedBox(height: 50,),
+//             const SizedBox(height: 50),
 //             Row(
 //               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
 //               children: [
-//                 Text("$value_1"),
-//                 SizedBox(width: 10,),
-//                 Text("$value_2")
+//                 Text("$value1"),
+//                 const SizedBox(width: 10),
+//                 Text("$value2"),
 //               ],
 //             ),
-//             SizedBox(height: 20,),
+//             const SizedBox(height: 20),
 //             Row(
-//                 mainAxisAlignment: MainAxisAlignment.center,
-//                 children: [
-//                   Expanded(child: ElevatedButton(onPressed: roll, child: Text("roll"))) ,
-//                   SizedBox(width:20),
-//                   Expanded(child: ElevatedButton(onPressed: reset , child: Text("reset")))
-//                 ]),
+//               mainAxisAlignment: MainAxisAlignment.center,
+//               children: [
+//                 Expanded(
+//                   child: ElevatedButton(
+//                     onPressed: roll,
+//                     child: const Text("roll"),
+//                   ),
+//                 ),
+//                 const SizedBox(width: 20),
+//                 Expanded(
+//                   child: ElevatedButton(
+//                     onPressed: reset,
+//                     child: const Text("reset"),
+//                   ),
+//                 ),
+//               ],
+//             ),
 //           ],
-//         )
-//
-//       )
+//         ),
+//       ),
 //     );
 //   }
 // }
